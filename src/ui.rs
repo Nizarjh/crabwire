@@ -8,7 +8,7 @@ use ratatui::{
 
 use crate::{
     app::{App, Overlay, Screen},
-    models::interface::InterfaceState,
+    models::connection::ConnectionState,
 };
 
 pub fn render(app: &App, frame: &mut Frame) {
@@ -64,7 +64,7 @@ fn render_main(area: Rect, app: &App, frame: &mut Frame) {
     frame.render_widget(List::new(list_network), networks);
 
     let text = match &app.connection_state {
-        InterfaceState::Connected(info) => {
+        ConnectionState::Connected(info) => {
             format!("{}  ○ {}", app.connection_state, info.network)
         }
         _ => app.connection_state.to_string(),

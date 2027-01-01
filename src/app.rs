@@ -3,7 +3,7 @@ use ratatui::widgets::ListState;
 use crate::{
     event::Event,
     models::{
-        interface::InterfaceState,
+        connection::ConnectionState,
         network::{AccessPoint, SavedNetwork},
     },
 };
@@ -22,7 +22,7 @@ pub struct App {
     // overlays
     pub overlay: Overlay,
     // Connection state
-    pub connection_state: InterfaceState,
+    pub connection_state: ConnectionState,
     // Vector of errors
     pub notifications: Vec<Event>,
     // vector of wifi networks

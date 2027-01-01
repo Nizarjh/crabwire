@@ -10,5 +10,9 @@ crossterm-keybind = { version = "0.4.2", features = ["derive"]}
 serde = { version = "1.0", features = ["derive"] }
 futures = "0.3.34"
 ratatui = "0.30.2"
-tokio = {  version = "1.53.2", features = ["full"] }
+tokio = {  version = "1.53.2", features = ["macros", "rt-multi-thread", "time", "net", "fs", "io-util", "sync"] }
+async-trait = "0.1"
 wifi-ctrl = "0.3.0"
+network-interface = "2"
+iwdrs = "0.2.7"
+thiserror = "2.0.21"

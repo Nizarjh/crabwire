@@ -1,10 +1,16 @@
-use std::{fmt, net::IpAddr};
+use network_interface::NetworkInterface;
 
 pub struct Interface {
-    pub name: String,
-    pub mac_address: Option<String>,
-    pub state: InterfaceState,
-    pub is_active: bool,
+    pub network_interface: NetworkInterface,
+    // pub capabilities: InterfaceCapabilities,
+    pub operation_state: OperationalState,
+    pub administrative_state: AdministrativeState,
+}
+pub enum OperationalState {
+    Unknown,
+    Down,
+    Up,
+    Dormant,
 }
 
 pub struct InterfaceCapabilities {
@@ -12,27 +18,8 @@ pub struct InterfaceCapabilities {
     pub access_point: bool,
 }
 
-#[derive(Debug, Default)]
-pub struct ConnectionInfo {
-    pub network: String,
-    pub ip: Option<IpAddr>,
-}
-
-#[derive(Debug, Default)]
-pub enum InterfaceState {
-    #[default]
-    Disconnected,
-    Connecting,
-    Connected(ConnectionInfo),
-}
-
-
-impl fmt::Display for InterfaceState {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            InterfaceState::Connected(_) => write!(f, "Connected"),
-            InterfaceState::Disconnected => write!(f, "Disconnected"),
-            InterfaceState::Connecting => write!(f, "Connecting"),
-        }
-    }
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AdministrativeState {
+    Up,
+    Down,
 }
